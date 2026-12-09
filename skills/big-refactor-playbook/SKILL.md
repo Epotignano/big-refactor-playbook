@@ -13,7 +13,7 @@ description: >-
 
 Standard end-to-end operating model for large refactors, full-app redesigns, and multi-module legacy unifications. Combines visual-first alignment in Paper with conflict-free parallel implementation and verified production rollouts.
 
-> **Composes with:** `extract-taste` (visual taste extraction), Mobbin's `search` skill, and any installed multi-agent swarm or Release Candidate PR skills.
+> **Composes with:** [`extract-taste`](https://github.com/ibelick/skills/tree/main/skills/extract-taste) by Julien Thibeaut (`@ibelick`), Mobbin's `search` skill, and any installed multi-agent swarm or Release Candidate PR skills.
 
 ---
 
@@ -41,7 +41,7 @@ Standard end-to-end operating model for large refactors, full-app redesigns, and
    - `mobbin/` (downloaded high-res Mobbin PNGs; crop dark Mobbin footers before embedding)
    - `baseline/` or `shipped/` (current production screenshots so After frames stay continuous with live chrome)
    - `brand/` (exact inline SVG marks/logos)
-   - `extract-taste-skill.md` (if using `extract-taste`)
+   - `extract-taste-skill.md` (from [`ibelick/skills`](https://github.com/ibelick/skills/tree/main/skills/extract-taste), if installed)
    - `design_prompt.md` (see [paper-design-prompt-template.md](./references/paper-design-prompt-template.md))
 
 ### Stage 2 · Before/After Design Specs in Paper MCP

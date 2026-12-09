@@ -89,7 +89,7 @@ cp -r skills/big-refactor-playbook .agents/skills/big-refactor-playbook
 The playbook works out of the box and composes cleanly with:
 - **[Paper MCP](https://paper.design)** — programmable canvas for Design Tokens, Before/After artboards, screenshots, and stakeholder comments.
 - **[Mobbin MCP](https://mobbin.com)** — real-world production UI pattern search.
-- **`extract-taste` skill** — structured visual taste extraction (palette, type scale, spacing, signature moments).
+- **[`extract-taste`](https://github.com/ibelick/skills/tree/main/skills/extract-taste)** by **Julien Thibeaut** ([@ibelick](https://x.com/ibelick) · [`ibelick/skills`](https://github.com/ibelick/skills)) — structured visual taste extraction (`npx skills add ibelick/skills --skill extract-taste`).
 - **`omp` CLI** — headless design-model execution against Paper MCP (configure your preferred frontier model via `DESIGN_MODEL`).
 - **Vercel + GitHub CLI (`gh`)** — preview checks, production deployment verification, and runtime log triage.
 

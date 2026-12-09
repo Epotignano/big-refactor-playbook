@@ -14,7 +14,7 @@ Place every wave's reference kit in a scratch directory outside the git repo:
 ├── mobbin_cropped/             # Same references with dark Mobbin bottom footer cropped out
 ├── baseline/ (or shipped/)     # Real 2× production screenshots (desktop + mobile)
 ├── brand/                      # Exact inline SVG marks/wordmarks (light + dark variants)
-├── extract-taste-skill.md      # Optional copy of extract-taste SKILL.md
+├── extract-taste-skill.md      # Optional copy of extract-taste SKILL.md (https://github.com/ibelick/skills/tree/main/skills/extract-taste)
 ├── design_prompt.md            # Mission prompt referencing relative paths inside $KIT
 └── design_run.log              # Full stdout/stderr log captured from headless design run
 ```

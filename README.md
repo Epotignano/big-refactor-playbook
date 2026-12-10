@@ -1,8 +1,8 @@
 # big-refactor-playbook
 
-A battle-tested **7-stage operating playbook** (Agent Skill) for executing large UI, design-system, and multi-module application refactors with coding agents — from visual baseline audit and taste research through Paper design review, conflict-free parallel implementation waves, and verified production cutover.
+A **framework-agnostic 7-stage Agent Skill** for executing large UI, design-system, and multi-module refactors with AI coding agents — from baseline clutter audit and visual taste alignment through shared primitives, conflict-free parallel waves, and verified production rollout.
 
-Built from real multi-wave production refactors (hundreds of files across operational apps, executive dashboards, and legacy views) so agents never rewrite dozens of screens blind, never ship mixed UI dialects, and never stop at `gh pr merge`.
+Built from real multi-wave production refactors across hundreds of files so coding agents never rewrite dozens of screens blind, never ship mixed UI dialects, and never stop at merging the PR.
 
 ```bash
 npx skills add Epotignano/big-refactor-playbook
@@ -10,43 +10,55 @@ npx skills add Epotignano/big-refactor-playbook
 
 ---
 
-## Why This Playbook Exists
+## Why Large AI Refactors Usually Fail
 
-Large AI-driven refactors usually fail in predictable ways:
-- **Big-bang rewrites** produce unreviewable diffs and break working flows.
-- **No visual alignment upfront** leads to generic UI slop or drift from real product density.
-- **Shared shells without a UX language contract** leave legacy pages speaking different dialects (ad-hoc button colors, mixed tab styles, inconsistent filter bars).
-- **Uncoordinated parallel agents** cause merge conflicts and run competing heavy builds.
-- **Stopping at green Preview / PR merge** misses real production hazards (stale build caches, legacy-host login cookie bounces, and Vercel Edge stripping Next.js prefetch headers before middleware runs).
+- **Big-bang rewrites** produce unreviewable diffs and quietly break working logic.
+- **Skipping visual alignment** leads to generic UI defaults or loss of real operational density.
+- **Shared shells without a UX language contract** leave pages speaking different dialects (ad-hoc button variants, mismatched filter bars, mixed tab styles).
+- **Uncoordinated parallel agents** step on the same files and fight over heavy full-app builds.
+- **Stopping at green Preview / PR merge** misses real production rollout issues (stale deploy caches, redirect/session edge cases, broken deep links).
 
-`big-refactor-playbook` turns the entire lifecycle into one repeatable skill.
+`big-refactor-playbook` turns the entire lifecycle into one repeatable, stack-agnostic operating standard.
 
 ---
 
 ## The 7-Stage Pipeline
 
 ```text
-Stage 0 · Baseline Evidence & Wave Inventory
-   │   Real 2x prod screenshots + route inventory collapsed into 3-6 screen archetypes
+Stage 0 · Baseline Audit & Wave Split
+   │   Real screenshots + route inventory collapsed into 3-6 reusable screen archetypes
    ▼
-Stage 1 · External Taste Research (Mobbin) + Local Reference Kit
-   │   Curated real-app references + local kit (mobbin/, baseline/, brand/, extract-taste)
+Stage 1 · Taste Research & Reference Kit
+   │   Real-world UI references + local reference kit + quick alignment before designing
    ▼
-Stage 2 · Before / After Artboards in Paper MCP (Design Model via omp)
-   │   Paper Design Tokens + side-by-side Before/After specs + Agent Visual QA + Comment Harvest
+Stage 2 · Before / After Design Gate
+   │   Side-by-side Before/After specs + tokens + agent visual QA + stakeholder review
    ▼
-Stage 3 · Shared Primitives & UX Language Contract Lock (Coordinator Solo)
-   │   Lock shell, tokens, buttons, filter bars, tabs, tables & KPI strips BEFORE fanning out
+Stage 3 · Shared Primitives & UX Language Contract (Coordinator Solo)
+   │   Lock shell, tokens, buttons, filter bars, tabs, tables & KPIs BEFORE fanning out
    ▼
-Stage 4 · Disjoint Parallel Execution Waves
-   │   3-5 parallel subagents with strict non-overlapping file locks + cross-app UX dialect sweep
+Stage 4 · Disjoint Parallel Waves + Cross-App Consistency Sweep
+   │   3-5 parallel workers with strict non-overlapping file locks + repo-wide dialect sweep
    ▼
-Stage 5 · Gate-First Preview & Iterative Visual Polish
-   │   Single full build/lint/test -> PR -> Vercel Preview -> systemic pattern fixes (not 1-page patches)
+Stage 5 · Gate-First PR & Preview Polish
+   │   Single integrated build/lint/test -> PR -> preview links -> systemic pattern fixes
    ▼
-Stage 6 · Post-Merge Production Verification & Surgical Hotfix Loop
-       Verify Production READY -> clean-cache redeploy if needed -> live curl/auth/prefetch smoke checks
+Stage 6 · Post-Merge Production Verification
+       Confirm production deploy READY -> live smoke checks -> evidence-first hotfix loop
 ```
+
+---
+
+## Bring Your Own Stack
+
+The playbook is **100% framework- and tool-agnostic** — it works with React, Vue, Svelte, Rails, mobile apps, or design-system monorepos, and with any coding agent (Claude Code, Codex, Cursor, Antigravity, OpenCode, Windsurf).
+
+| Stage | Optional Plug-In Tools |
+| :--- | :--- |
+| **Taste Research** | [Mobbin](https://mobbin.com), [`extract-taste`](https://github.com/ibelick/skills/tree/main/skills/extract-taste) by **Julien Thibeaut** ([@ibelick](https://x.com/ibelick)), live app captures, or curated screenshots |
+| **Design Alignment** | [Paper](https://paper.design), [Figma](https://figma.com), Storybook, or an interactive HTML/CSS prototype |
+| **Parallel Execution** | Native subagents, git worktrees, or your preferred multi-agent swarm |
+| **Preview & Rollout** | Any CI/CD preview environment and hosting platform |
 
 ---
 
@@ -54,26 +66,30 @@ Stage 6 · Post-Merge Production Verification & Surgical Hotfix Loop
 
 ```text
 skills/big-refactor-playbook/
-├── SKILL.md                                             # Main 7-stage agent runbook
+├── SKILL.md                                       # Main 7-stage refactoring playbook (~85 lines)
 └── references/
-    ├── paper-design-prompt-template.md                  # Reference-kit layout, omp CLI & Paper MCP workflow
-    └── production-cutover-and-vercel-checklist.md       # Prod READY gate, host redirects & Next.js middleware prefetch fix
+    ├── design-alignment-template.md               # Reference-kit layout, Before/After spec rules & visual QA checklist
+    └── rollout-verification-checklist.md          # Post-merge deploy READY gate, live smoke checks & triage loop
 ```
 
-### Progressive Disclosure
-The main `SKILL.md` stays lightweight (~85 lines) so it loads fast and only pulls in the detailed `references/*.md` templates when your agent reaches Stage 2 (Paper design) or Stage 6 (Production cutover).
+`SKILL.md` uses progressive disclosure — it stays lightweight in context and loads the detailed `references/` checklists only when your agent reaches design alignment or rollout verification.
 
 ---
 
 ## Installation
 
-### Via `skills` CLI (Antigravity, Claude Code, Codex, Cursor, OpenCode, etc.)
+### Via `skills` CLI
 ```bash
 npx skills add Epotignano/big-refactor-playbook
 ```
 
+### Optional Companion: `extract-taste`
+Pairs especially well with [`extract-taste`](https://github.com/ibelick/skills/tree/main/skills/extract-taste) by Julien Thibeaut ([@ibelick](https://x.com/ibelick) · [`ibelick/skills`](https://github.com/ibelick/skills)):
+```bash
+npx skills add ibelick/skills --skill extract-taste
+```
+
 ### Manual Installation
-Clone or copy `skills/big-refactor-playbook/` into your global or project skills folder:
 ```bash
 # Global (all repos)
 cp -r skills/big-refactor-playbook ~/.agents/skills/big-refactor-playbook
@@ -81,17 +97,6 @@ cp -r skills/big-refactor-playbook ~/.agents/skills/big-refactor-playbook
 # Or project-local
 cp -r skills/big-refactor-playbook .agents/skills/big-refactor-playbook
 ```
-
----
-
-## Optional Companion Tools & Skills
-
-The playbook works out of the box and composes cleanly with:
-- **[Paper MCP](https://paper.design)** — programmable canvas for Design Tokens, Before/After artboards, screenshots, and stakeholder comments.
-- **[Mobbin MCP](https://mobbin.com)** — real-world production UI pattern search.
-- **[`extract-taste`](https://github.com/ibelick/skills/tree/main/skills/extract-taste)** by **Julien Thibeaut** ([@ibelick](https://x.com/ibelick) · [`ibelick/skills`](https://github.com/ibelick/skills)) — structured visual taste extraction (`npx skills add ibelick/skills --skill extract-taste`).
-- **`omp` CLI** — headless design-model execution against Paper MCP (configure your preferred frontier model via `DESIGN_MODEL`).
-- **Vercel + GitHub CLI (`gh`)** — preview checks, production deployment verification, and runtime log triage.
 
 ---
 

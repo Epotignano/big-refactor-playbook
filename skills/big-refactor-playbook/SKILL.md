@@ -1,84 +1,77 @@
 ---
 name: big-refactor-playbook
 description: >-
-  Standard 7-stage operating playbook for large UI, design-system, and multi-module app refactors:
-  baseline clutter audit, Mobbin taste research + local reference kit, Before/After design
-  artboards in Paper MCP, shared primitives + unified UX language contract, disjoint parallel
-  subagent waves, preview-driven cross-app consistency sweep, and post-merge live production
-  verification. Use whenever the user asks for a big refactor, full-app redesign, legacy view
-  unification, or multi-module overhaul.
+  Framework-agnostic 7-stage operating playbook for large UI, design-system, and multi-module
+  refactors: baseline clutter audit, visual taste research, Before/After design alignment,
+  shared primitives + unified UX language contract, disjoint parallel implementation waves,
+  cross-app consistency sweep, preview gate, and post-merge live rollout verification. Use
+  whenever the user asks for a big refactor, full-app redesign, legacy view unification, or
+  multi-module overhaul.
 ---
 
 # Big Refactor Playbook (`big-refactor-playbook`)
 
-Standard end-to-end operating model for large refactors, full-app redesigns, and multi-module legacy unifications. Combines visual-first alignment in Paper with conflict-free parallel implementation and verified production rollouts.
+A repeatable, framework-agnostic operating model for large refactors, full-app redesigns, and multi-module legacy unifications. Combines visual-first alignment before code, strict UX language consistency, conflict-free parallel execution, and verified production rollouts.
 
-> **Composes with:** [`extract-taste`](https://github.com/ibelick/skills/tree/main/skills/extract-taste) by Julien Thibeaut (`@ibelick`), Mobbin's `search` skill, and any installed multi-agent swarm or Release Candidate PR skills.
+> **Pairs well with:** [`extract-taste`](https://github.com/ibelick/skills/tree/main/skills/extract-taste) by Julien Thibeaut (`@ibelick`) for capturing visual taste from references, plus any design canvas (Paper, Figma, Storybook, HTML prototype) and multi-agent subagent/worktree workflow.
 
 ---
 
 ## Non-Negotiable Operating Principles
 
-1. **Wave, never big-bang:** Split large scopes into **Wave 1** (shell, navigation, tokens, hero/highest-traffic views) and **Wave 2+** (remaining legacy modules collapsed into 3–6 reusable screen archetypes). Ship and validate Wave 1 before starting Wave 2.
-2. **Design & taste gate before code:** Never rewrite dozens of screens blind. Align on audit + Mobbin picks, then inspect high-fidelity Before/After artboards in Paper before touching app code.
-3. **One UI dialect everywhere:** Lock shared workbench primitives and a single semantic grammar for buttons, filter bars, tabs, badges, KPI strips, and tables *before* fanning out — and audit for drift across every route before Preview.
-4. **Disjoint ownership in parallel waves:** Zero two parallel workers may edit the same file. Subagents never run heavy full-app builds; the coordinator integrates and builds once.
-5. **Post-merge is not done:** A refactor is done only when Production reaches `READY` and live HTTP/browser smoke checks confirm zero regressions.
+1. **Wave, never big-bang:** Split large scopes into **Wave 1** (shell, navigation, tokens, core/highest-traffic views) and **Wave 2+** (remaining legacy modules collapsed into 3–6 reusable screen archetypes). Ship and validate Wave 1 before starting Wave 2.
+2. **Visual & contract alignment before code:** Never rewrite dozens of screens blind. Align on the baseline audit, visual taste picks, and Before/After specs before touching production code.
+3. **One UI dialect everywhere:** Lock shared primitives and a single semantic grammar for buttons, filter bars, tabs, badges, KPI strips, and tables *before* fanning out — and audit for drift across every route before review.
+4. **Disjoint ownership in parallel waves:** Zero two parallel workers may edit the same file. Parallel workers run scoped checks only; the coordinator integrates and runs the full build once.
+5. **Merged is not done:** A refactor is done only when production reaches `READY` and live smoke checks confirm zero regressions.
 
 ---
 
 ## The 7-Stage Pipeline
 
-### Stage 0 · Baseline Evidence & Wave Inventory
-1. Capture or inspect real current-production 2× screenshots (desktop + mobile) of the target surfaces.
-2. Inventory every route/component in scope and collapse legacy pages into **named screen archetypes** (e.g., *List + Filter Queue*, *68/32 Entity Detail*, *Ledger/Table Workbench*, *Settings & Access*, *Executive Wallboard*).
-3. Produce a concise **Clutter / Drift Audit** (concrete defects: nested boxes, inconsistent button/filter/tab styles, truncation, legacy color bleed) plus explicit **Palette & Non-Regression Guardrails** (brand boundaries, what must stay untouched such as field mobile ergonomics or RBAC/API contracts).
+### Stage 0 · Baseline Audit & Wave Inventory
+1. Capture or inspect real current screenshots (desktop + mobile) of the target surfaces.
+2. Inventory every route, screen, or module in scope and collapse legacy views into **3–6 named screen archetypes** (e.g., *List + Filter Queue*, *Entity Detail + Side Rail*, *Data Table Workbench*, *Settings & Access*, *Executive Dashboard*).
+3. Produce a concise **Clutter / Drift Audit** (concrete defects: nested boxes, inconsistent buttons/filters/tabs, truncated labels, legacy color bleed) plus explicit **Non-Regression Guardrails** (what must stay untouched: business logic, URL params, auth/permissions, mobile ergonomics, API contracts).
 
-### Stage 1 · External Taste Research (`Mobbin`) + Local Reference Kit
-1. Read Mobbin's `search` skill (if installed), then pull high-signal operational references via Mobbin MCP (`search_screens` / `search_sections`) matching the exact screen archetypes in scope.
-2. Present the **Clutter Audit + Mobbin Taste Picks + Wave Scope** and get a quick stakeholder thumbs-up before running high-fidelity design.
-3. Assemble `<scratch-dir>/design_<wave>_kit/` with:
-   - `mobbin/` (downloaded high-res Mobbin PNGs; crop dark Mobbin footers before embedding)
-   - `baseline/` or `shipped/` (current production screenshots so After frames stay continuous with live chrome)
-   - `brand/` (exact inline SVG marks/logos)
-   - `extract-taste-skill.md` (from [`ibelick/skills`](https://github.com/ibelick/skills/tree/main/skills/extract-taste), if installed)
-   - `design_prompt.md` (see [paper-design-prompt-template.md](./references/paper-design-prompt-template.md))
+### Stage 1 · Visual Taste Research & Reference Kit
+1. Gather real-world visual references matching each screen archetype (via Mobbin, live product captures, curated screenshots, or [`extract-taste`](https://github.com/ibelick/skills/tree/main/skills/extract-taste)).
+2. Present the **Clutter Audit + Taste Picks + Wave Scope** and get quick stakeholder alignment before producing high-fidelity specs.
+3. Assemble a scratch reference kit outside git (see [design-alignment-template.md](./references/design-alignment-template.md)) with current Before screenshots, curated references, brand marks, and locked palette/type rules.
 
-### Stage 2 · Before/After Design Specs in Paper MCP
-1. Create a dedicated Paper file in the project's Paper folder via `paper/create_file`.
-2. Run your frontier design model against Paper MCP (e.g., headlessly via `omp` using [paper-design-prompt-template.md](./references/paper-design-prompt-template.md), or directly via Paper MCP tools):
-   - Artboard `01`: Extracted Taste, real Paper Design Tokens (`paper:create_tokens`), and explicit **Unified UX Language Spec** (primary/secondary/destructive buttons, filter bar anatomy, segmented/underline tabs, KPI strip, hairline tables, semantic dots).
-   - Artboards `02..N`: Side-by-side **Before (actual legacy clutter) → After (unified system)** frames for every archetype, using real domain copy and zero placeholders.
-3. **Agent Visual QA Gate (mandatory before presenting):** Call `paper/get_basic_info` + `paper/get_screenshot` on every artboard. Inspect every image for overflow, text truncation, clipped rails, contrast, or token bleed; fix defects before sharing the Paper link.
-4. **Comment Harvest Gate:** Right after stakeholder approval, call `paper/list_comment_threads` on the Paper file so no inline comments are missed.
+### Stage 2 · Before / After Design Alignment Gate
+1. Create a visual alignment artifact in your preferred canvas (Paper, Figma, Storybook, or interactive HTML prototype) following [design-alignment-template.md](./references/design-alignment-template.md):
+   - **System / Taste Board:** Locked palette, typography scale, spacing/radii, and an explicit **Unified UX Language Spec** (buttons, filter bar, tabs, tables, KPI strip, status indicators).
+   - **Before → After Pairs:** Side-by-side comparisons for each archetype using real domain copy (zero Lorem Ipsum or generic placeholders).
+2. **Agent Visual QA Gate:** Inspect screenshots of every artboard/view yourself for overflow, clipping, truncation, contrast, or legacy style bleed — fix defects before asking the stakeholder to review.
+3. **Comment Harvest:** Right after stakeholder approval, harvest all inline design comments/notes before writing implementation code.
 
 ### Stage 3 · Shared Primitives & UX Language Lock (Coordinator Solo)
-Before spawning parallel implementation workers, the coordinator commits the wave's foundation on a clean feature branch:
-1. Shared layout shell, CSS tokens, and reusable workbench primitives (page header, filter toolbar, button variants, tab/segmented switcher, table shell, KPI strip, status badge, sub-nav).
-2. A written **UX Language Contract** included verbatim in every subagent brief:
+Before spawning parallel workers, build and commit the wave foundation on a clean feature branch:
+1. Shared layout shell, design tokens, and reusable primitives (page header, filter toolbar, button variants, tab/view switcher, table shell, KPI strip, status badge, sub-nav).
+2. A written **UX Language Contract** included verbatim in every worker brief:
    - Exact button hierarchy (`Primary`, `Secondary/Outline`, `Ghost`, `Destructive`) — zero ad-hoc colored buttons.
-   - Exact filter bar layout (single horizontal bar, consistent control heights, `Apply` / `Clear` or instant-filter semantics).
-   - Exact tab/switcher component (no mixing colored pills, boxed tabs, and underline tabs).
-   - Exact spacing/border/radius tokens (zero box-in-box nesting, zero hardcoded legacy hex/rainbow KPI borders).
+   - Exact filter bar layout (single horizontal row, uniform control heights, consistent apply/clear or live-filter behavior).
+   - Exact tab/switcher component (never mix pills, boxed tabs, and underline tabs).
+   - Exact border/surface/radius rules (no box-in-box nesting, no rainbow KPI borders or loud legacy badges).
 
-### Stage 4 · Disjoint Parallel Execution Waves
-1. Partition remaining modules into **3–5 disjoint vertical slices** with an explicit **Strict File Ownership** glob list per slice (zero overlap).
-2. Delegate slices in parallel via subagents (or your swarm workflow when explicitly requested). Coordinator owns the highest-touch core slice + any shared files.
+### Stage 4 · Disjoint Parallel Waves & Consistency Sweep
+1. Partition remaining modules into **3–5 disjoint vertical slices** with an explicit **Strict File Ownership** path list per worker (zero overlap).
+2. Delegate slices in parallel via subagents or isolated worktrees. Coordinator owns the highest-touch core slice and all shared files.
 3. Every worker brief must enforce:
-   - Read the locked shared primitives first and reuse them directly.
-   - Preserve 100% of business logic, query params, API calls, RBAC guards, and existing tests.
-   - Report any needed edit outside owned paths back to the coordinator — never edit shared files uncoordinated.
-   - Run targeted tests/typechecks only; leave full production builds to the coordinator.
-4. **Mandatory Cross-App UX Language Sweep (before PR):** Once all workers finish, grep across the refactored paths for rogue button classes, raw unstyled filter controls, legacy hex codes, and mixed tab patterns. Unify outliers systematically across the entire app (never patch only one screen).
+   - Read and reuse the locked shared primitives directly.
+   - Preserve 100% of business logic, query parameters, API calls, permissions, and tests.
+   - Escalate any needed change outside owned paths to the coordinator — never edit shared files uncoordinated.
+   - Run targeted checks/tests only; leave full-repo builds to the coordinator.
+4. **Mandatory Cross-App UX Language Sweep (before PR):** After all workers finish, search across all touched modules for rogue button styles, raw unstyled filter controls, legacy hex colors, and mixed tab dialects. Unify outliers systematically across the entire codebase.
 
-### Stage 5 · Gate-First Preview & Iterative Visual Polish
-1. Run the full verification suite once on the integrated branch: unit/integration tests, linter on touched files, and full production build (`npm run build`). Check `git status` so unrelated untracked files are never staged.
-2. Push branch, open PR, and watch CI + Preview deployment (`gh pr checks <pr> --watch`).
-3. Share direct clickable **Preview URLs** for the key refactored routes (plus local Playwright QA screenshots if auth-gated).
-4. If stakeholder review spots a UI inconsistency on one preview screen, treat it as a **systemic pattern sweep** across all sibling views, push the unified fix to the same PR, re-verify preview checks green, and merge only on explicit approval.
+### Stage 5 · Gate-First PR & Preview Polish
+1. Run the full verification suite once on the integrated branch (unit/integration tests, linter, typecheck, production build). Verify `git status` so unrelated files are never staged.
+2. Open the PR, wait for CI + Preview build to go green, and share direct clickable **Preview URLs** (or local QA screenshots for auth-gated routes).
+3. If stakeholder review spots a visual inconsistency on one screen, treat it as a **systemic pattern sweep** across all sibling screens, push the unified fix to the same PR, re-verify CI/Preview green, and merge only on explicit approval.
 
-### Stage 6 · Post-Merge Production Verification & Surgical Hotfix Loop
-Follow [production-cutover-and-vercel-checklist.md](./references/production-cutover-and-vercel-checklist.md) immediately after every merge:
-1. Watch the **Production** deployment until `readyState === "READY"`. If Production fails a build that passed Preview (e.g., transient Next.js/Turbopack font/build cache error), inspect deployment build logs and trigger a clean-cache redeploy (`forceNew: "1"`).
-2. Run live `curl -sI` / Playwright checks against production URLs (status codes, redirects, `Cache-Control`, auth guards, prefetch behavior).
-3. If users report post-cutover glitches: correlate **production runtime logs** + **DB/auth state** + **live `curl`/Playwright repro** to isolate root causes with evidence, then ship a surgical hotfix PR and re-verify live.
+### Stage 6 · Post-Merge Rollout Verification
+Follow [rollout-verification-checklist.md](./references/rollout-verification-checklist.md) immediately after merge:
+1. Track the actual **Production** build/deploy until `READY` (never assume Preview green guarantees Production green — recover stale build-cache errors cleanly if they occur).
+2. Run live smoke checks on production routes (HTTP status codes, redirects, auth/session entry, mobile layout, key user flows).
+3. If users report post-rollout glitches, correlate **live runtime logs + auth/DB state + concrete reproduction** before shipping a surgical hotfix PR and re-verifying live.
